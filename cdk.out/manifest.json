@@ -1,0 +1,997 @@
+{
+  "version": "48.0.0",
+  "artifacts": {
+    "MicroservicesStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "MicroservicesStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "MicroservicesStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://616129051451/eu-west-2",
+      "properties": {
+        "templateFile": "MicroservicesStack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::616129051451:role/cdk-hnb659fds-deploy-role-616129051451-eu-west-2",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::616129051451:role/cdk-hnb659fds-cfn-exec-role-616129051451-eu-west-2",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-616129051451-eu-west-2/5657a8269b61f6d5e89a42fb2b1e2aefa54c352ef2d91802be59c226c333cad0.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "MicroservicesStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::616129051451:role/cdk-hnb659fds-lookup-role-616129051451-eu-west-2",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "MicroservicesStack.assets"
+      ],
+      "metadata": {
+        "/MicroservicesStack/UsersTable": [
+          {
+            "type": "aws:cdk:hasPhysicalName",
+            "data": {
+              "Ref": "UsersTable9725E9C8"
+            }
+          }
+        ],
+        "/MicroservicesStack/UsersTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UsersTable9725E9C8"
+          }
+        ],
+        "/MicroservicesStack/ProductsTable": [
+          {
+            "type": "aws:cdk:hasPhysicalName",
+            "data": {
+              "Ref": "ProductsTable241ADBFF"
+            }
+          }
+        ],
+        "/MicroservicesStack/ProductsTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProductsTable241ADBFF"
+          }
+        ],
+        "/MicroservicesStack/OrdersTable": [
+          {
+            "type": "aws:cdk:hasPhysicalName",
+            "data": {
+              "Ref": "OrdersTable315BB997"
+            }
+          }
+        ],
+        "/MicroservicesStack/OrdersTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "OrdersTable315BB997"
+          }
+        ],
+        "/MicroservicesStack/UserServiceLambda/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UserServiceLambdaServiceRole6CE1A058"
+          }
+        ],
+        "/MicroservicesStack/UserServiceLambda/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UserServiceLambdaServiceRoleDefaultPolicyFDB9BB75"
+          }
+        ],
+        "/MicroservicesStack/UserServiceLambda/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UserServiceLambda6B6BD638"
+          }
+        ],
+        "/MicroservicesStack/ProductServiceLambda/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProductServiceLambdaServiceRole0B79CC58"
+          }
+        ],
+        "/MicroservicesStack/ProductServiceLambda/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProductServiceLambdaServiceRoleDefaultPolicy9CDF382D"
+          }
+        ],
+        "/MicroservicesStack/ProductServiceLambda/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProductServiceLambdaDFD01EBA"
+          }
+        ],
+        "/MicroservicesStack/OrderServiceLambda/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "OrderServiceLambdaServiceRole1353B1DE"
+          }
+        ],
+        "/MicroservicesStack/OrderServiceLambda/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "OrderServiceLambdaServiceRoleDefaultPolicy474F2F63"
+          }
+        ],
+        "/MicroservicesStack/OrderServiceLambda/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "OrderServiceLambdaCE58C70C"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiFE627B22"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Deployment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiDeployment57F63DCA9cfdb938f7a77866dc36895608b2602e"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/DeploymentStage.prod/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiDeploymentStageprod4C2D8015"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Endpoint": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiEndpointF3CA5E7A"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiOPTIONS58D6E1C4"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusers5A69665A"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersOPTIONS42EE2103"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/GET/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.GET..users": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersGETApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FGETusersD0AAF18B"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/GET/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.GET..users": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersGETApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FGETusersB024A9BB"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersGET27DB1AE6"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/POST/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.POST..users": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersPOSTApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FPOSTusersAB312450"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/POST/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.POST..users": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersPOSTApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FPOSTusersEF5A03C1"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersPOSTC479D7F8"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/{id}/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersidA817C318"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/{id}/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersidOPTIONS21768CA3"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/{id}/GET/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.GET..users.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersidGETApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FGETusersid7C5BE86B"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/{id}/GET/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.GET..users.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersidGETApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FGETusersid2F198FE8"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/{id}/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersidGET364DA8F7"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/{id}/PUT/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.PUT..users.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersidPUTApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FPUTusersid7D4C9AC9"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/{id}/PUT/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.PUT..users.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersidPUTApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FPUTusersid3A380D28"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/{id}/PUT/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersidPUT217888F0"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/{id}/DELETE/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.DELETE..users.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersidDELETEApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FDELETEusersidFE4560DC"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/{id}/DELETE/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.DELETE..users.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersidDELETEApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FDELETEusersidEE3D15CF"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/users/{id}/DELETE/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiusersidDELETE51EF40AA"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsEF6644D3"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsOPTIONS9CBB9DAF"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/GET/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.GET..products": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsGETApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FGETproducts9C5178A7"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/GET/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.GET..products": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsGETApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FGETproductsB1273433"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsGETB90AB035"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/POST/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.POST..products": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsPOSTApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FPOSTproducts98A01211"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/POST/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.POST..products": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsPOSTApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FPOSTproductsA2DC9F3E"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsPOSTB66C1ACB"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/{id}/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsidF152292E"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/{id}/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsidOPTIONS37753F0F"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/{id}/GET/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.GET..products.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsidGETApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FGETproductsidEFA8BAA3"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/{id}/GET/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.GET..products.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsidGETApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FGETproductsid96CB1C00"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/{id}/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsidGET2B8B6CDA"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/{id}/PUT/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.PUT..products.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsidPUTApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FPUTproductsid53DF840E"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/{id}/PUT/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.PUT..products.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsidPUTApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FPUTproductsidC5017E9D"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/{id}/PUT/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsidPUT360DAACA"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/{id}/DELETE/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.DELETE..products.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsidDELETEApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FDELETEproductsidFB0213EA"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/{id}/DELETE/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.DELETE..products.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsidDELETEApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FDELETEproductsid8CF4E8C2"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/products/{id}/DELETE/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiproductsidDELETE6B5E1272"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiorders32EBBB69"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersOPTIONSB8B41997"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/GET/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.GET..orders": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersGETApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FGETorders34D21EBC"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/GET/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.GET..orders": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersGETApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FGETorders45775E41"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersGETEBC6F451"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/POST/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.POST..orders": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersPOSTApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FPOSTorders74E5F9F3"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/POST/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.POST..orders": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersPOSTApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FPOSTordersD150A5F9"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersPOST3347A41E"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/{id}/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersid33EE6463"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/{id}/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersidOPTIONS916FA5B6"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/{id}/GET/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.GET..orders.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersidGETApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FGETordersid236CFDF9"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/{id}/GET/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.GET..orders.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersidGETApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FGETordersid2FA3AA62"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/{id}/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersidGET647953BD"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/{id}/PUT/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.PUT..orders.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersidPUTApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FPUTordersid19F37BDA"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/{id}/PUT/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.PUT..orders.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersidPUTApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FPUTordersid07EA5556"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/{id}/PUT/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersidPUT5F9162B0"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/{id}/DELETE/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.DELETE..orders.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersidDELETEApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FDELETEordersidDC3690C4"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/{id}/DELETE/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.DELETE..orders.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersidDELETEApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FDELETEordersid847CCE05"
+          }
+        ],
+        "/MicroservicesStack/MicroservicesApi/Default/orders/{id}/DELETE/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroservicesApiordersidDELETEA88E999D"
+          }
+        ],
+        "/MicroservicesStack/ApiGatewayUrl": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayUrl"
+          }
+        ],
+        "/MicroservicesStack/UsersTableName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UsersTableName"
+          }
+        ],
+        "/MicroservicesStack/ProductsTableName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProductsTableName"
+          }
+        ],
+        "/MicroservicesStack/OrdersTableName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "OrdersTableName"
+          }
+        ],
+        "/MicroservicesStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/MicroservicesStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/MicroservicesStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "MicroservicesStack"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    },
+    "aws-cdk-lib/feature-flag-report": {
+      "type": "cdk:feature-flag-report",
+      "properties": {
+        "module": "aws-cdk-lib",
+        "flags": {
+          "@aws-cdk/aws-signer:signingProfileNamePassedToCfn": {
+            "recommendedValue": true,
+            "explanation": "Pass signingProfileName to CfnSigningProfile"
+          },
+          "@aws-cdk/core:newStyleStackSynthesis": {
+            "recommendedValue": true,
+            "explanation": "Switch to new stack synthesis method which enables CI/CD",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/core:stackRelativeExports": {
+            "recommendedValue": true,
+            "explanation": "Name exports based on the construct paths relative to the stack, rather than the global construct path",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-ecs-patterns:secGroupsDisablesImplicitOpenListener": {
+            "recommendedValue": true,
+            "explanation": "Disable implicit openListener when custom security groups are provided"
+          },
+          "@aws-cdk/aws-rds:lowercaseDbIdentifier": {
+            "recommendedValue": true,
+            "explanation": "Force lowercasing of RDS Cluster names in CDK",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-apigateway:usagePlanKeyOrderInsensitiveId": {
+            "recommendedValue": true,
+            "explanation": "Allow adding/removing multiple UsagePlanKeys independently",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-lambda:recognizeVersionProps": {
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to opt in to the updated logical id calculation for Lambda Version created using the  `fn.currentVersion`.",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-lambda:recognizeLayerVersion": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to opt in to the updated logical id calculation for Lambda Version created using the `fn.currentVersion`."
+          },
+          "@aws-cdk/aws-cloudfront:defaultSecurityPolicyTLSv1.2_2021": {
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to have cloudfront distributions use the security policy TLSv1.2_2021 by default.",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/core:checkSecretUsage": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Enable this flag to make it impossible to accidentally use SecretValues in unsafe locations"
+          },
+          "@aws-cdk/core:target-partitions": {
+            "userValue": [
+              "aws",
+              "aws-cn"
+            ],
+            "recommendedValue": [
+              "aws",
+              "aws-cn"
+            ],
+            "explanation": "What regions to include in lookup tables of environment agnostic stacks"
+          },
+          "@aws-cdk-containers/ecs-service-extensions:enableDefaultLogDriver": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "ECS extensions will automatically add an `awslogs` driver if no logging is specified"
+          },
+          "@aws-cdk/aws-ec2:uniqueImdsv2TemplateName": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to have Launch Templates generated by the `InstanceRequireImdsv2Aspect` use unique names."
+          },
+          "@aws-cdk/aws-ecs:arnFormatIncludesClusterName": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "ARN format used by ECS. In the new ARN format, the cluster name is part of the resource ID."
+          },
+          "@aws-cdk/aws-iam:minimizePolicies": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Minimize IAM policies by combining Statements"
+          },
+          "@aws-cdk/core:validateSnapshotRemovalPolicy": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Error on snapshot removal policies on resources that do not support it."
+          },
+          "@aws-cdk/aws-codepipeline:crossAccountKeyAliasStackSafeResourceName": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Generate key aliases that include the stack name"
+          },
+          "@aws-cdk/aws-s3:createDefaultLoggingPolicy": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to create an S3 bucket policy by default in cases where an AWS service would automatically create the Policy if one does not exist."
+          },
+          "@aws-cdk/aws-sns-subscriptions:restrictSqsDescryption": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Restrict KMS key policy for encrypted Queues a bit more"
+          },
+          "@aws-cdk/aws-apigateway:disableCloudWatchRole": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Make default CloudWatch Role behavior safe for multiple API Gateways in one environment"
+          },
+          "@aws-cdk/core:enablePartitionLiterals": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Make ARNs concrete if AWS partition is known"
+          },
+          "@aws-cdk/aws-events:eventsTargetQueueSameAccount": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Event Rules may only push to encrypted SQS queues in the same account"
+          },
+          "@aws-cdk/aws-ecs:disableExplicitDeploymentControllerForCircuitBreaker": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Avoid setting the \"ECS\" deployment controller when adding a circuit breaker"
+          },
+          "@aws-cdk/aws-iam:importedRoleStackSafeDefaultPolicyName": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Enable this feature to by default create default policy names for imported roles that depend on the stack the role is in."
+          },
+          "@aws-cdk/aws-s3:serverAccessLogsUseBucketPolicy": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Use S3 Bucket Policy instead of ACLs for Server Access Logging"
+          },
+          "@aws-cdk/aws-route53-patters:useCertificate": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Use the official `Certificate` resource instead of `DnsValidatedCertificate`"
+          },
+          "@aws-cdk/customresources:installLatestAwsSdkDefault": {
+            "userValue": false,
+            "recommendedValue": false,
+            "explanation": "Whether to install the latest SDK by default in AwsCustomResource"
+          },
+          "@aws-cdk/aws-rds:databaseProxyUniqueResourceName": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Use unique resource name for Database Proxy"
+          },
+          "@aws-cdk/aws-codedeploy:removeAlarmsFromDeploymentGroup": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Remove CloudWatch alarms from deployment group"
+          },
+          "@aws-cdk/aws-apigateway:authorizerChangeDeploymentLogicalId": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Include authorizer configuration in the calculation of the API deployment logical ID."
+          },
+          "@aws-cdk/aws-ec2:launchTemplateDefaultUserData": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Define user data for a launch template by default when a machine image is provided."
+          },
+          "@aws-cdk/aws-secretsmanager:useAttachedSecretResourcePolicyForSecretTargetAttachments": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "SecretTargetAttachments uses the ResourcePolicy of the attached Secret."
+          },
+          "@aws-cdk/aws-redshift:columnId": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Whether to use an ID to track Redshift column changes"
+          },
+          "@aws-cdk/aws-stepfunctions-tasks:enableEmrServicePolicyV2": {
+            "recommendedValue": true,
+            "explanation": "Enable AmazonEMRServicePolicy_v2 managed policies"
+          },
+          "@aws-cdk/aws-ec2:restrictDefaultSecurityGroup": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Restrict access to the VPC default security group"
+          },
+          "@aws-cdk/aws-apigateway:requestValidatorUniqueId": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Generate a unique id for each RequestValidator added to a method"
+          },
+          "@aws-cdk/aws-kms:aliasNameRef": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "KMS Alias name and keyArn will have implicit reference to KMS Key"
+          },
+          "@aws-cdk/aws-kms:applyImportedAliasPermissionsToPrincipal": {
+            "recommendedValue": true,
+            "explanation": "Enable grant methods on Aliases imported by name to use kms:ResourceAliases condition"
+          },
+          "@aws-cdk/aws-autoscaling:generateLaunchTemplateInsteadOfLaunchConfig": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Generate a launch template when creating an AutoScalingGroup"
+          },
+          "@aws-cdk/core:includePrefixInUniqueNameGeneration": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Include the stack prefix in the stack name generation process"
+          },
+          "@aws-cdk/aws-efs:denyAnonymousAccess": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "EFS denies anonymous clients accesses"
+          },
+          "@aws-cdk/aws-opensearchservice:enableOpensearchMultiAzWithStandby": {
+            "recommendedValue": true,
+            "explanation": "Enables support for Multi-AZ with Standby deployment for opensearch domains"
+          },
+          "@aws-cdk/aws-lambda-nodejs:useLatestRuntimeVersion": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Enables aws-lambda-nodejs.Function to use the latest available NodeJs runtime as the default"
+          },
+          "@aws-cdk/aws-efs:mountTargetOrderInsensitiveLogicalId": {
+            "recommendedValue": true,
+            "explanation": "When enabled, mount targets will have a stable logicalId that is linked to the associated subnet."
+          },
+          "@aws-cdk/aws-rds:auroraClusterChangeScopeOfInstanceParameterGroupWithEachParameters": {
+            "recommendedValue": true,
+            "explanation": "When enabled, a scope of InstanceParameterGroup for AuroraClusterInstance with each parameters will change."
+          },
+          "@aws-cdk/aws-appsync:useArnForSourceApiAssociationIdentifier": {
+            "recommendedValue": true,
+            "explanation": "When enabled, will always use the arn for identifiers for CfnSourceApiAssociation in the GraphqlApi construct rather than id."
+          },
+          "@aws-cdk/aws-rds:preventRenderingDeprecatedCredentials": {
+            "recommendedValue": true,
+            "explanation": "When enabled, creating an RDS database cluster from a snapshot will only render credentials for snapshot credentials."
+          },
+          "@aws-cdk/aws-codepipeline-actions:useNewDefaultBranchForCodeCommitSource": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the CodeCommit source action is using the default branch name 'main'."
+          },
+          "@aws-cdk/aws-cloudwatch-actions:changeLambdaPermissionLogicalIdForLambdaAction": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the logical ID of a Lambda permission for a Lambda action includes an alarm ID."
+          },
+          "@aws-cdk/aws-codepipeline:crossAccountKeysDefaultValueToFalse": {
+            "recommendedValue": true,
+            "explanation": "Enables Pipeline to set the default value for crossAccountKeys to false."
+          },
+          "@aws-cdk/aws-codepipeline:defaultPipelineTypeToV2": {
+            "recommendedValue": true,
+            "explanation": "Enables Pipeline to set the default pipeline type to V2."
+          },
+          "@aws-cdk/aws-kms:reduceCrossAccountRegionPolicyScope": {
+            "recommendedValue": true,
+            "explanation": "When enabled, IAM Policy created from KMS key grant will reduce the resource scope to this key only."
+          },
+          "@aws-cdk/pipelines:reduceAssetRoleTrustScope": {
+            "recommendedValue": true,
+            "explanation": "Remove the root account principal from PipelineAssetsFileRole trust policy",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-eks:nodegroupNameAttribute": {
+            "recommendedValue": true,
+            "explanation": "When enabled, nodegroupName attribute of the provisioned EKS NodeGroup will not have the cluster name prefix."
+          },
+          "@aws-cdk/aws-ec2:ebsDefaultGp3Volume": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the default volume type of the EBS volume will be GP3"
+          },
+          "@aws-cdk/aws-ecs:removeDefaultDeploymentAlarm": {
+            "recommendedValue": true,
+            "explanation": "When enabled, remove default deployment alarm settings"
+          },
+          "@aws-cdk/custom-resources:logApiResponseDataPropertyTrueDefault": {
+            "recommendedValue": false,
+            "explanation": "When enabled, the custom resource used for `AwsCustomResource` will configure the `logApiResponseData` property as true by default"
+          },
+          "@aws-cdk/aws-s3:keepNotificationInImportedBucket": {
+            "recommendedValue": false,
+            "explanation": "When enabled, Adding notifications to a bucket in the current stack will not remove notification from imported stack."
+          },
+          "@aws-cdk/aws-stepfunctions-tasks:useNewS3UriParametersForBedrockInvokeModelTask": {
+            "recommendedValue": true,
+            "explanation": "When enabled, use new props for S3 URI field in task definition of state machine for bedrock invoke model.",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/core:explicitStackTags": {
+            "recommendedValue": true,
+            "explanation": "When enabled, stack tags need to be assigned explicitly on a Stack."
+          },
+          "@aws-cdk/aws-ecs:enableImdsBlockingDeprecatedFeature": {
+            "recommendedValue": false,
+            "explanation": "When set to true along with canContainersAccessInstanceRole=false in ECS cluster, new updated commands will be added to UserData to block container accessing IMDS. **Applicable to Linux only. IMPORTANT: See [details.](#aws-cdkaws-ecsenableImdsBlockingDeprecatedFeature)**"
+          },
+          "@aws-cdk/aws-ecs:disableEcsImdsBlocking": {
+            "recommendedValue": true,
+            "explanation": "When set to true, CDK synth will throw exception if canContainersAccessInstanceRole is false. **IMPORTANT: See [details.](#aws-cdkaws-ecsdisableEcsImdsBlocking)**"
+          },
+          "@aws-cdk/aws-ecs:reduceEc2FargateCloudWatchPermissions": {
+            "recommendedValue": true,
+            "explanation": "When enabled, we will only grant the necessary permissions when users specify cloudwatch log group through logConfiguration"
+          },
+          "@aws-cdk/aws-dynamodb:resourcePolicyPerReplica": {
+            "recommendedValue": true,
+            "explanation": "When enabled will allow you to specify a resource policy per replica, and not copy the source table policy to all replicas"
+          },
+          "@aws-cdk/aws-ec2:ec2SumTImeoutEnabled": {
+            "recommendedValue": true,
+            "explanation": "When enabled, initOptions.timeout and resourceSignalTimeout values will be summed together."
+          },
+          "@aws-cdk/aws-appsync:appSyncGraphQLAPIScopeLambdaPermission": {
+            "recommendedValue": true,
+            "explanation": "When enabled, a Lambda authorizer Permission created when using GraphqlApi will be properly scoped with a SourceArn."
+          },
+          "@aws-cdk/aws-rds:setCorrectValueForDatabaseInstanceReadReplicaInstanceResourceId": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the value of property `instanceResourceId` in construct `DatabaseInstanceReadReplica` will be set to the correct value which is `DbiResourceId` instead of currently `DbInstanceArn`"
+          },
+          "@aws-cdk/core:cfnIncludeRejectComplexResourceUpdateCreatePolicyIntrinsics": {
+            "recommendedValue": true,
+            "explanation": "When enabled, CFN templates added with `cfn-include` will error if the template contains Resource Update or Create policies with CFN Intrinsics that include non-primitive values."
+          },
+          "@aws-cdk/aws-lambda-nodejs:sdkV3ExcludeSmithyPackages": {
+            "recommendedValue": true,
+            "explanation": "When enabled, both `@aws-sdk` and `@smithy` packages will be excluded from the Lambda Node.js 18.x runtime to prevent version mismatches in bundled applications."
+          },
+          "@aws-cdk/aws-stepfunctions-tasks:fixRunEcsTaskPolicy": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the resource of IAM Run Ecs policy generated by SFN EcsRunTask will reference the definition, instead of constructing ARN."
+          },
+          "@aws-cdk/aws-ec2:bastionHostUseAmazonLinux2023ByDefault": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the BastionHost construct will use the latest Amazon Linux 2023 AMI, instead of Amazon Linux 2."
+          },
+          "@aws-cdk/core:aspectStabilization": {
+            "recommendedValue": true,
+            "explanation": "When enabled, a stabilization loop will be run when invoking Aspects during synthesis.",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-route53-targets:userPoolDomainNameMethodWithoutCustomResource": {
+            "recommendedValue": true,
+            "explanation": "When enabled, use a new method for DNS Name of user pool domain target without creating a custom resource."
+          },
+          "@aws-cdk/aws-elasticloadbalancingV2:albDualstackWithoutPublicIpv4SecurityGroupRulesDefault": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the default security group ingress rules will allow IPv6 ingress from anywhere"
+          },
+          "@aws-cdk/aws-iam:oidcRejectUnauthorizedConnections": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the default behaviour of OIDC provider will reject unauthorized connections"
+          },
+          "@aws-cdk/core:enableAdditionalMetadataCollection": {
+            "recommendedValue": true,
+            "explanation": "When enabled, CDK will expand the scope of usage data collected to better inform CDK development and improve communication for security concerns and emerging issues."
+          },
+          "@aws-cdk/aws-lambda:createNewPoliciesWithAddToRolePolicy": {
+            "recommendedValue": false,
+            "explanation": "[Deprecated] When enabled, Lambda will create new inline policies with AddToRolePolicy instead of adding to the Default Policy Statement"
+          },
+          "@aws-cdk/aws-s3:setUniqueReplicationRoleName": {
+            "recommendedValue": true,
+            "explanation": "When enabled, CDK will automatically generate a unique role name that is used for s3 object replication."
+          },
+          "@aws-cdk/pipelines:reduceStageRoleTrustScope": {
+            "recommendedValue": true,
+            "explanation": "Remove the root account principal from Stage addActions trust policy",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-events:requireEventBusPolicySid": {
+            "recommendedValue": true,
+            "explanation": "When enabled, grantPutEventsTo() will use resource policies with Statement IDs for service principals."
+          },
+          "@aws-cdk/core:aspectPrioritiesMutating": {
+            "recommendedValue": true,
+            "explanation": "When set to true, Aspects added by the construct library on your behalf will be given a priority of MUTATING."
+          },
+          "@aws-cdk/aws-dynamodb:retainTableReplica": {
+            "recommendedValue": true,
+            "explanation": "When enabled, table replica will be default to the removal policy of source table unless specified otherwise."
+          },
+          "@aws-cdk/cognito:logUserPoolClientSecretValue": {
+            "recommendedValue": false,
+            "explanation": "When disabled, the value of the user pool client secret will not be logged in the custom resource lambda function logs."
+          },
+          "@aws-cdk/pipelines:reduceCrossAccountActionRoleTrustScope": {
+            "recommendedValue": true,
+            "explanation": "When enabled, scopes down the trust policy for the cross-account action role",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-stepfunctions:useDistributedMapResultWriterV2": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the resultWriterV2 property of DistributedMap will be used insted of resultWriter"
+          },
+          "@aws-cdk/s3-notifications:addS3TrustKeyPolicyForSnsSubscriptions": {
+            "recommendedValue": true,
+            "explanation": "Add an S3 trust policy to a KMS key resource policy for SNS subscriptions."
+          },
+          "@aws-cdk/aws-ec2:requirePrivateSubnetsForEgressOnlyInternetGateway": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the EgressOnlyGateway resource is only created if private subnets are defined in the dual-stack VPC."
+          },
+          "@aws-cdk/aws-ec2-alpha:useResourceIdForVpcV2Migration": {
+            "recommendedValue": false,
+            "explanation": "When enabled, use resource IDs for VPC V2 migration"
+          },
+          "@aws-cdk/aws-s3:publicAccessBlockedByDefault": {
+            "recommendedValue": true,
+            "explanation": "When enabled, setting any combination of options for BlockPublicAccess will automatically set true for any options not defined."
+          },
+          "@aws-cdk/aws-lambda:useCdkManagedLogGroup": {
+            "recommendedValue": true,
+            "explanation": "When enabled, CDK creates and manages loggroup for the lambda function"
+          }
+        }
+      }
+    }
+  },
+  "minimumCliVersion": "2.1030.0"
+}

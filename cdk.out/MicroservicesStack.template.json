@@ -1,0 +1,2461 @@
+{
+ "Resources": {
+  "UsersTable9725E9C8": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "id",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "id",
+      "KeyType": "HASH"
+     }
+    ],
+    "TableName": "users"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/UsersTable/Resource"
+   }
+  },
+  "ProductsTable241ADBFF": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "id",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "id",
+      "KeyType": "HASH"
+     }
+    ],
+    "TableName": "products"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/ProductsTable/Resource"
+   }
+  },
+  "OrdersTable315BB997": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "id",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "id",
+      "KeyType": "HASH"
+     }
+    ],
+    "TableName": "orders"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/OrdersTable/Resource"
+   }
+  },
+  "UserServiceLambdaServiceRole6CE1A058": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/UserServiceLambda/ServiceRole/Resource"
+   }
+  },
+  "UserServiceLambdaServiceRoleDefaultPolicyFDB9BB75": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Ref": "AWS::NoValue"
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "UserServiceLambdaServiceRoleDefaultPolicyFDB9BB75",
+    "Roles": [
+     {
+      "Ref": "UserServiceLambdaServiceRole6CE1A058"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/UserServiceLambda/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "UserServiceLambda6B6BD638": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-616129051451-eu-west-2",
+     "S3Key": "afc18780b46d81b47c49ff6c4da862ecafc236c8bfc1d5a00172a545588c09ad.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      }
+     }
+    },
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "UserServiceLambdaServiceRole6CE1A058",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs18.x"
+   },
+   "DependsOn": [
+    "UserServiceLambdaServiceRoleDefaultPolicyFDB9BB75",
+    "UserServiceLambdaServiceRole6CE1A058"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/UserServiceLambda/Resource",
+    "aws:asset:path": "asset.afc18780b46d81b47c49ff6c4da862ecafc236c8bfc1d5a00172a545588c09ad",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "ProductServiceLambdaServiceRole0B79CC58": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/ProductServiceLambda/ServiceRole/Resource"
+   }
+  },
+  "ProductServiceLambdaServiceRoleDefaultPolicy9CDF382D": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "ProductsTable241ADBFF",
+          "Arn"
+         ]
+        },
+        {
+         "Ref": "AWS::NoValue"
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "ProductServiceLambdaServiceRoleDefaultPolicy9CDF382D",
+    "Roles": [
+     {
+      "Ref": "ProductServiceLambdaServiceRole0B79CC58"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/ProductServiceLambda/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "ProductServiceLambdaDFD01EBA": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-616129051451-eu-west-2",
+     "S3Key": "6d9e98894e182612f7a9d17ca1334cf3a59c7363f1fb8f69d49023c950a892d7.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "PRODUCTS_TABLE": {
+       "Ref": "ProductsTable241ADBFF"
+      }
+     }
+    },
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "ProductServiceLambdaServiceRole0B79CC58",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs18.x"
+   },
+   "DependsOn": [
+    "ProductServiceLambdaServiceRoleDefaultPolicy9CDF382D",
+    "ProductServiceLambdaServiceRole0B79CC58"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/ProductServiceLambda/Resource",
+    "aws:asset:path": "asset.6d9e98894e182612f7a9d17ca1334cf3a59c7363f1fb8f69d49023c950a892d7",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "OrderServiceLambdaServiceRole1353B1DE": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/OrderServiceLambda/ServiceRole/Resource"
+   }
+  },
+  "OrderServiceLambdaServiceRoleDefaultPolicy474F2F63": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "OrdersTable315BB997",
+          "Arn"
+         ]
+        },
+        {
+         "Ref": "AWS::NoValue"
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "ProductsTable241ADBFF",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Ref": "AWS::NoValue"
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "OrderServiceLambdaServiceRoleDefaultPolicy474F2F63",
+    "Roles": [
+     {
+      "Ref": "OrderServiceLambdaServiceRole1353B1DE"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/OrderServiceLambda/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "OrderServiceLambdaCE58C70C": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-616129051451-eu-west-2",
+     "S3Key": "b7ec0ddab1b0f3ec2233f8e2dcac1e222ab58b98763f9dca62c20e303c1dff30.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "ORDERS_TABLE": {
+       "Ref": "OrdersTable315BB997"
+      },
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      },
+      "PRODUCTS_TABLE": {
+       "Ref": "ProductsTable241ADBFF"
+      }
+     }
+    },
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "OrderServiceLambdaServiceRole1353B1DE",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs18.x"
+   },
+   "DependsOn": [
+    "OrderServiceLambdaServiceRoleDefaultPolicy474F2F63",
+    "OrderServiceLambdaServiceRole1353B1DE"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/OrderServiceLambda/Resource",
+    "aws:asset:path": "asset.b7ec0ddab1b0f3ec2233f8e2dcac1e222ab58b98763f9dca62c20e303c1dff30",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "MicroservicesApiFE627B22": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Description": "API for serverless microservices",
+    "Name": "Microservices API"
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Resource"
+   }
+  },
+  "MicroservicesApiDeployment57F63DCA9cfdb938f7a77866dc36895608b2602e": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "API for serverless microservices",
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "DependsOn": [
+    "MicroservicesApiOPTIONS58D6E1C4",
+    "MicroservicesApiordersidDELETEA88E999D",
+    "MicroservicesApiordersidGET647953BD",
+    "MicroservicesApiordersidOPTIONS916FA5B6",
+    "MicroservicesApiordersidPUT5F9162B0",
+    "MicroservicesApiordersid33EE6463",
+    "MicroservicesApiordersGETEBC6F451",
+    "MicroservicesApiordersOPTIONSB8B41997",
+    "MicroservicesApiordersPOST3347A41E",
+    "MicroservicesApiorders32EBBB69",
+    "MicroservicesApiproductsidDELETE6B5E1272",
+    "MicroservicesApiproductsidGET2B8B6CDA",
+    "MicroservicesApiproductsidOPTIONS37753F0F",
+    "MicroservicesApiproductsidPUT360DAACA",
+    "MicroservicesApiproductsidF152292E",
+    "MicroservicesApiproductsGETB90AB035",
+    "MicroservicesApiproductsOPTIONS9CBB9DAF",
+    "MicroservicesApiproductsPOSTB66C1ACB",
+    "MicroservicesApiproductsEF6644D3",
+    "MicroservicesApiusersidDELETE51EF40AA",
+    "MicroservicesApiusersidGET364DA8F7",
+    "MicroservicesApiusersidOPTIONS21768CA3",
+    "MicroservicesApiusersidPUT217888F0",
+    "MicroservicesApiusersidA817C318",
+    "MicroservicesApiusersGET27DB1AE6",
+    "MicroservicesApiusersOPTIONS42EE2103",
+    "MicroservicesApiusersPOSTC479D7F8",
+    "MicroservicesApiusers5A69665A"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Deployment/Resource",
+    "aws:cdk:do-not-refactor": true
+   }
+  },
+  "MicroservicesApiDeploymentStageprod4C2D8015": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "MicroservicesApiDeployment57F63DCA9cfdb938f7a77866dc36895608b2602e"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    },
+    "StageName": "prod"
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/DeploymentStage.prod/Resource"
+   }
+  },
+  "MicroservicesApiOPTIONS58D6E1C4": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "MicroservicesApiFE627B22",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/OPTIONS/Resource"
+   }
+  },
+  "MicroservicesApiusers5A69665A": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "MicroservicesApiFE627B22",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "users",
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/Resource"
+   }
+  },
+  "MicroservicesApiusersOPTIONS42EE2103": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroservicesApiusers5A69665A"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/OPTIONS/Resource"
+   }
+  },
+  "MicroservicesApiusersGETApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FGETusersD0AAF18B": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "UserServiceLambda6B6BD638",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/GET/users"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/GET/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.GET..users"
+   }
+  },
+  "MicroservicesApiusersGETApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FGETusersB024A9BB": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "UserServiceLambda6B6BD638",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/GET/users"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/GET/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.GET..users"
+   }
+  },
+  "MicroservicesApiusersGET27DB1AE6": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "UserServiceLambda6B6BD638",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiusers5A69665A"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/GET/Resource"
+   }
+  },
+  "MicroservicesApiusersPOSTApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FPOSTusersAB312450": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "UserServiceLambda6B6BD638",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/POST/users"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/POST/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.POST..users"
+   }
+  },
+  "MicroservicesApiusersPOSTApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FPOSTusersEF5A03C1": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "UserServiceLambda6B6BD638",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/POST/users"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/POST/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.POST..users"
+   }
+  },
+  "MicroservicesApiusersPOSTC479D7F8": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "UserServiceLambda6B6BD638",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiusers5A69665A"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/POST/Resource"
+   }
+  },
+  "MicroservicesApiusersidA817C318": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroservicesApiusers5A69665A"
+    },
+    "PathPart": "{id}",
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/{id}/Resource"
+   }
+  },
+  "MicroservicesApiusersidOPTIONS21768CA3": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroservicesApiusersidA817C318"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/{id}/OPTIONS/Resource"
+   }
+  },
+  "MicroservicesApiusersidGETApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FGETusersid7C5BE86B": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "UserServiceLambda6B6BD638",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/GET/users/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/{id}/GET/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.GET..users.{id}"
+   }
+  },
+  "MicroservicesApiusersidGETApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FGETusersid2F198FE8": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "UserServiceLambda6B6BD638",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/GET/users/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/{id}/GET/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.GET..users.{id}"
+   }
+  },
+  "MicroservicesApiusersidGET364DA8F7": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "UserServiceLambda6B6BD638",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiusersidA817C318"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/{id}/GET/Resource"
+   }
+  },
+  "MicroservicesApiusersidPUTApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FPUTusersid7D4C9AC9": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "UserServiceLambda6B6BD638",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/PUT/users/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/{id}/PUT/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.PUT..users.{id}"
+   }
+  },
+  "MicroservicesApiusersidPUTApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FPUTusersid3A380D28": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "UserServiceLambda6B6BD638",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/PUT/users/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/{id}/PUT/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.PUT..users.{id}"
+   }
+  },
+  "MicroservicesApiusersidPUT217888F0": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "PUT",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "UserServiceLambda6B6BD638",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiusersidA817C318"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/{id}/PUT/Resource"
+   }
+  },
+  "MicroservicesApiusersidDELETEApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FDELETEusersidFE4560DC": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "UserServiceLambda6B6BD638",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/DELETE/users/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/{id}/DELETE/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.DELETE..users.{id}"
+   }
+  },
+  "MicroservicesApiusersidDELETEApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FDELETEusersidEE3D15CF": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "UserServiceLambda6B6BD638",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/DELETE/users/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/{id}/DELETE/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.DELETE..users.{id}"
+   }
+  },
+  "MicroservicesApiusersidDELETE51EF40AA": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "DELETE",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "UserServiceLambda6B6BD638",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiusersidA817C318"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/users/{id}/DELETE/Resource"
+   }
+  },
+  "MicroservicesApiproductsEF6644D3": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "MicroservicesApiFE627B22",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "products",
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/Resource"
+   }
+  },
+  "MicroservicesApiproductsOPTIONS9CBB9DAF": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroservicesApiproductsEF6644D3"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/OPTIONS/Resource"
+   }
+  },
+  "MicroservicesApiproductsGETApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FGETproducts9C5178A7": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductServiceLambdaDFD01EBA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/GET/products"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/GET/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.GET..products"
+   }
+  },
+  "MicroservicesApiproductsGETApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FGETproductsB1273433": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductServiceLambdaDFD01EBA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/GET/products"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/GET/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.GET..products"
+   }
+  },
+  "MicroservicesApiproductsGETB90AB035": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ProductServiceLambdaDFD01EBA",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiproductsEF6644D3"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/GET/Resource"
+   }
+  },
+  "MicroservicesApiproductsPOSTApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FPOSTproducts98A01211": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductServiceLambdaDFD01EBA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/POST/products"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/POST/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.POST..products"
+   }
+  },
+  "MicroservicesApiproductsPOSTApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FPOSTproductsA2DC9F3E": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductServiceLambdaDFD01EBA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/POST/products"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/POST/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.POST..products"
+   }
+  },
+  "MicroservicesApiproductsPOSTB66C1ACB": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ProductServiceLambdaDFD01EBA",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiproductsEF6644D3"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/POST/Resource"
+   }
+  },
+  "MicroservicesApiproductsidF152292E": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroservicesApiproductsEF6644D3"
+    },
+    "PathPart": "{id}",
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/{id}/Resource"
+   }
+  },
+  "MicroservicesApiproductsidOPTIONS37753F0F": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroservicesApiproductsidF152292E"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/{id}/OPTIONS/Resource"
+   }
+  },
+  "MicroservicesApiproductsidGETApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FGETproductsidEFA8BAA3": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductServiceLambdaDFD01EBA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/GET/products/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/{id}/GET/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.GET..products.{id}"
+   }
+  },
+  "MicroservicesApiproductsidGETApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FGETproductsid96CB1C00": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductServiceLambdaDFD01EBA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/GET/products/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/{id}/GET/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.GET..products.{id}"
+   }
+  },
+  "MicroservicesApiproductsidGET2B8B6CDA": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ProductServiceLambdaDFD01EBA",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiproductsidF152292E"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/{id}/GET/Resource"
+   }
+  },
+  "MicroservicesApiproductsidPUTApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FPUTproductsid53DF840E": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductServiceLambdaDFD01EBA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/PUT/products/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/{id}/PUT/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.PUT..products.{id}"
+   }
+  },
+  "MicroservicesApiproductsidPUTApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FPUTproductsidC5017E9D": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductServiceLambdaDFD01EBA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/PUT/products/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/{id}/PUT/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.PUT..products.{id}"
+   }
+  },
+  "MicroservicesApiproductsidPUT360DAACA": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "PUT",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ProductServiceLambdaDFD01EBA",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiproductsidF152292E"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/{id}/PUT/Resource"
+   }
+  },
+  "MicroservicesApiproductsidDELETEApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FDELETEproductsidFB0213EA": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductServiceLambdaDFD01EBA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/DELETE/products/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/{id}/DELETE/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.DELETE..products.{id}"
+   }
+  },
+  "MicroservicesApiproductsidDELETEApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FDELETEproductsid8CF4E8C2": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductServiceLambdaDFD01EBA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/DELETE/products/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/{id}/DELETE/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.DELETE..products.{id}"
+   }
+  },
+  "MicroservicesApiproductsidDELETE6B5E1272": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "DELETE",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ProductServiceLambdaDFD01EBA",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiproductsidF152292E"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/products/{id}/DELETE/Resource"
+   }
+  },
+  "MicroservicesApiorders32EBBB69": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "MicroservicesApiFE627B22",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "orders",
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/Resource"
+   }
+  },
+  "MicroservicesApiordersOPTIONSB8B41997": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroservicesApiorders32EBBB69"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/OPTIONS/Resource"
+   }
+  },
+  "MicroservicesApiordersGETApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FGETorders34D21EBC": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "OrderServiceLambdaCE58C70C",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/GET/orders"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/GET/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.GET..orders"
+   }
+  },
+  "MicroservicesApiordersGETApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FGETorders45775E41": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "OrderServiceLambdaCE58C70C",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/GET/orders"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/GET/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.GET..orders"
+   }
+  },
+  "MicroservicesApiordersGETEBC6F451": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "OrderServiceLambdaCE58C70C",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiorders32EBBB69"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/GET/Resource"
+   }
+  },
+  "MicroservicesApiordersPOSTApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FPOSTorders74E5F9F3": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "OrderServiceLambdaCE58C70C",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/POST/orders"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/POST/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.POST..orders"
+   }
+  },
+  "MicroservicesApiordersPOSTApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FPOSTordersD150A5F9": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "OrderServiceLambdaCE58C70C",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/POST/orders"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/POST/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.POST..orders"
+   }
+  },
+  "MicroservicesApiordersPOST3347A41E": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "OrderServiceLambdaCE58C70C",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiorders32EBBB69"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/POST/Resource"
+   }
+  },
+  "MicroservicesApiordersid33EE6463": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroservicesApiorders32EBBB69"
+    },
+    "PathPart": "{id}",
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/{id}/Resource"
+   }
+  },
+  "MicroservicesApiordersidOPTIONS916FA5B6": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroservicesApiordersid33EE6463"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/{id}/OPTIONS/Resource"
+   }
+  },
+  "MicroservicesApiordersidGETApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FGETordersid236CFDF9": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "OrderServiceLambdaCE58C70C",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/GET/orders/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/{id}/GET/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.GET..orders.{id}"
+   }
+  },
+  "MicroservicesApiordersidGETApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FGETordersid2FA3AA62": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "OrderServiceLambdaCE58C70C",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/GET/orders/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/{id}/GET/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.GET..orders.{id}"
+   }
+  },
+  "MicroservicesApiordersidGET647953BD": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "OrderServiceLambdaCE58C70C",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiordersid33EE6463"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/{id}/GET/Resource"
+   }
+  },
+  "MicroservicesApiordersidPUTApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FPUTordersid19F37BDA": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "OrderServiceLambdaCE58C70C",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/PUT/orders/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/{id}/PUT/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.PUT..orders.{id}"
+   }
+  },
+  "MicroservicesApiordersidPUTApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FPUTordersid07EA5556": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "OrderServiceLambdaCE58C70C",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/PUT/orders/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/{id}/PUT/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.PUT..orders.{id}"
+   }
+  },
+  "MicroservicesApiordersidPUT5F9162B0": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "PUT",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "OrderServiceLambdaCE58C70C",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiordersid33EE6463"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/{id}/PUT/Resource"
+   }
+  },
+  "MicroservicesApiordersidDELETEApiPermissionMicroservicesStackMicroservicesApi8B1ABF0FDELETEordersidDC3690C4": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "OrderServiceLambdaCE58C70C",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/",
+       {
+        "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+       },
+       "/DELETE/orders/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/{id}/DELETE/ApiPermission.MicroservicesStackMicroservicesApi8B1ABF0F.DELETE..orders.{id}"
+   }
+  },
+  "MicroservicesApiordersidDELETEApiPermissionTestMicroservicesStackMicroservicesApi8B1ABF0FDELETEordersid847CCE05": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "OrderServiceLambdaCE58C70C",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-2:616129051451:",
+       {
+        "Ref": "MicroservicesApiFE627B22"
+       },
+       "/test-invoke-stage/DELETE/orders/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/{id}/DELETE/ApiPermission.Test.MicroservicesStackMicroservicesApi8B1ABF0F.DELETE..orders.{id}"
+   }
+  },
+  "MicroservicesApiordersidDELETEA88E999D": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "DELETE",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "OrderServiceLambdaCE58C70C",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroservicesApiordersid33EE6463"
+    },
+    "RestApiId": {
+     "Ref": "MicroservicesApiFE627B22"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/MicroservicesApi/Default/orders/{id}/DELETE/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/02Q3U7DMAyFn4X7NEyFF9hA3KFNg/vJTUzxmp+qcZiqKu9OkhaxK38+xzlO0sq23cndA9xCo/TQGOrk8sGgBpGly6JnB9brLH5CZ1C8fLkKSRiwnQa5vEWnmLwr1j2fcLIUQu6SILByOfv1fK0nb0jNda5SEuHpAiEgB7kvJffyENWAfICAAkbqgfEGcw7CwPuRataGrzgaP1t0XNS7Lj+lr1tXyPM+Tgpr5jvyt9fF3OjP3ZIrp/Qv14uVIHJ9mTlGHiMn4bxGeQ2PP+2zbPNnXgNRM0XHZFGe1/oLKZRq7mkBAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "MicroservicesStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "MicroservicesApiEndpointF3CA5E7A": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "MicroservicesApiFE627B22"
+      },
+      ".execute-api.eu-west-2.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "ApiGatewayUrl": {
+   "Description": "API Gateway URL",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "MicroservicesApiFE627B22"
+      },
+      ".execute-api.eu-west-2.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "MicroservicesApiDeploymentStageprod4C2D8015"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "UsersTableName": {
+   "Description": "Users DynamoDB Table Name",
+   "Value": {
+    "Ref": "UsersTable9725E9C8"
+   }
+  },
+  "ProductsTableName": {
+   "Description": "Products DynamoDB Table Name",
+   "Value": {
+    "Ref": "ProductsTable241ADBFF"
+   }
+  },
+  "OrdersTableName": {
+   "Description": "Orders DynamoDB Table Name",
+   "Value": {
+    "Ref": "OrdersTable315BB997"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

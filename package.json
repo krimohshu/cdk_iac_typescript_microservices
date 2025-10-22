@@ -1,0 +1,44 @@
+{
+  "name": "cdk_project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && npm run build:services",
+    "build:services": "cd services/user-service && npm run build && cd ../product-service && npm run build && cd ../order-service && npm run build",
+    "watch": "tsc -w",
+    "test": "jest",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix",
+    "cdk": "cdk",
+    "cdk:deploy": "cdk deploy --all",
+    "cdk:destroy": "cdk destroy --all",
+    "cdk:synth": "cdk synth",
+    "cdk:bootstrap": "cdk bootstrap",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "dev": "docker-compose up",
+    "install:services": "cd services/user-service && npm install && cd ../product-service && npm install && cd ../order-service && npm install"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@aws-cdk/aws-apigatewayv2-integrations": "^1.203.0",
+    "aws-cdk-lib": "^2.220.0",
+    "constructs": "^10.4.2"
+  },
+  "devDependencies": {
+    "@aws-cdk/assert": "^2.68.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.9.1",
+    "aws-cdk": "^2.1030.0",
+    "esbuild": "^0.25.11",
+    "jest": "^30.2.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
